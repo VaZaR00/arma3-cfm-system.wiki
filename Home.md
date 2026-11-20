@@ -33,3 +33,5 @@ Deep dive into CFM's architecture, custom OOP/EFL stack, complete SQF Framework 
 - 📦 **[Steam Workshop Page](STEAM_WORKSHOP_URL_HERE)**
 - 💻 **[GitHub Repository](GITHUB_REPO_URL_HERE)**
 - 🐛 **[Report a Bug / Request a Feature](GITHUB_ISSUES_URL_HERE)**
+- **[OOP Addon](OOP_GITHUB_ISSUES_URL_HERE)**
+- **[EFL Addon](OOP_GITHUB_ISSUES_URL_HERE)**
