@@ -9,7 +9,7 @@ Welcome to the official documentation for **CFM (Camera Feed for Monitors)** —
 ### For Players & Mission Makers
 Step-by-step guides covering Eden Editor & Zeus module placement, syncing, all module attributes, in-game scroll menu actions, keybinds, CBA settings, and troubleshooting:
 
-- 🇬🇧 **[User Guide (English)](https://github.com/VaZaR00/arma3-cfm-system/wiki/User-Guide-UA)**
+- 🇬🇧 **[User Guide (English)](https://github.com/VaZaR00/arma3-cfm-system/wiki/User-Guide-EN)**
 - 🇺🇦 **[Посібник користувача (Українська)](https://github.com/VaZaR00/arma3-cfm-system/wiki/User-Guide-UA)**
 - 🇷🇺 **[Руководство пользователя (Русский)](https://github.com/VaZaR00/arma3-cfm-system/wiki/User-Guide-RU)**
 
@@ -30,7 +30,7 @@ Deep dive into CFM's architecture, custom OOP/EFL stack, complete SQF Framework 
 
 ## Links
 
-- 📦 **[Steam Workshop Page](STEAM_WORKSHOP_URL_HERE)**
+- 📦 **[Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3842978481)**
 - 🐛 **[Report a Bug / Request a Feature](https://github.com/VaZaR00/arma3-cfm-system/issues)**
 - **[OOP Addon](https://github.com/VaZaR00/arma3-oop-system)**
 - **[EFL Addon](https://github.com/VaZaR00/arma3-extended-functions-library)**
