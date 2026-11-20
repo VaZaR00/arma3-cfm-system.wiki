@@ -1,0 +1,35 @@
+# CFM — Camera Feed for Monitors Wiki
+
+Welcome to the official documentation for **CFM (Camera Feed for Monitors)** — a multiplayer-ready Arma 3 mod that streams live video feeds from UAVs, vehicles, soldier GoPro helmet cameras, and static CCTV cameras onto 3D monitors, handheld tablets, and onboard vehicle screens.
+
+---
+
+## Documentation & Guides
+
+### For Players & Mission Makers
+Step-by-step guides covering Eden Editor & Zeus module placement, syncing, all module attributes, in-game scroll menu actions, keybinds, CBA settings, and troubleshooting:
+
+- 🇬🇧 **[User Guide (English)](User-Guide-EN)**
+- 🇺🇦 **[Посібник користувача (Українська)](User-Guide-UA)**
+- 🇷🇺 **[Руководство пользователя (Русский)](User-Guide-RU)**
+
+### For Scripters & Mod Developers
+Deep dive into CFM's architecture, custom OOP/EFL stack, complete SQF Framework API reference, R2T/UI-to-Texture layer pipeline (`Render`, `Effects`, `Interface`), and how to build custom drone HUDs:
+
+- 🛠️ **[Advanced User & Developer Guide (English)](Advanced-Guide)**
+
+---
+
+## Quick Requirements
+
+- **[CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)** is required.
+- **Picture-in-Picture (PiP)** must be enabled in Arma 3 Video Settings (*Options → Video → General → PiP → Low or higher*).
+- A **UAV Terminal** must be equipped to use personal **Handheld Tablets** or to take direct UAV control from a monitor.
+
+---
+
+## Links
+
+- 📦 **[Steam Workshop Page](STEAM_WORKSHOP_URL_HERE)**
+- 💻 **[GitHub Repository](GITHUB_REPO_URL_HERE)**
+- 🐛 **[Report a Bug / Request a Feature](GITHUB_ISSUES_URL_HERE)**
