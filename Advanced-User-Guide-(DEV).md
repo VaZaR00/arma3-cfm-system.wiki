@@ -63,14 +63,15 @@ CFM is split into four modular components built on top of `CBA_A3`:
                    │                               │
                    ▼                               ▼
 +----------------------------------+  +-----------------------------+
-|  CFM_OOP  (OOP_proj)             |  |  CFM_EFL  (EFL_proj)        |
-|   ├─ Class & instance registry   |  |   ├─ Utility & type macros  |
+|  CFM_OOP  (OOP_proj, standalone) |  |  CFM_EFL  (EFL_proj)        |
+|   ├─ Precompiled classes & cache |  |   ├─ Utility & type macros  |
 |   ├─ Singleton & multi-instance  |  |   ├─ CBA remoteEvent bridge |
-|   └─ Remote method execution     |  |   └─ Net array/HashMap sync |
+|   ├─ Minimal MP markers & RPC    |  |   └─ Net array/HashMap sync |
+|   └─ DELETE_* & OOP_DEV devMode  |  |      (used by CFM directly) |
 +----------------------------------+  +-----------------------------+
 ```
 
-> **Macro note (EFL):** Inside EFL/OOP macros, the token `I` expands to a literal comma (`,`) so commas inside expressions are not split as macro arguments — e.g. `MON_GVAR(_mon, _id, "var", [0 I 0])`.
+> **Macro note:** Inside CFM/EFL/OOP macros, the token `I` expands to a literal comma (`,`) so commas inside expressions are not split as macro arguments — e.g. `MON_GVAR(_mon, _id, "var", [0 I 0])`. `CFM_OOP` has **no dependency on `CFM_EFL`** (requires only `CBA_A3` and `A3_Functions_F`) and ships self-contained fallback macros in `classDefines.hpp`.
 
 ---
 
@@ -88,10 +89,14 @@ All core runtime logic lives in `CFM\functions\Classes\*.sqf` and is compiled vi
 | `LE` / `GE` | Local Effect vs Global Effect (mirrors Arma 3 wiki locality conventions). |
 | `LA` / `GA` | Local Argument vs Global Argument. |
 
-**Important variable naming convention:**
+**Important OOP runtime & variable naming notes:**
+- **Local compilation & precompiled runtime:** Every machine compiles all classes locally into `missionNamespace` (`CFM_fnc_compileClasses`). `CFM_OOP` uses exact SQF identifier-token analysis, precompiles per-method field loaders/savers (zero runtime `call compile` and native `isEqualType` / `isEqualTypeAny` validation), and caches compiled classes in `parsingNamespace` across mission restarts in `FINAL` builds.
+- **Minimal multiplayer footprint:** Global instances (`Operator`, `Turret`, etc.) replicate only a compact metadata marker (`[_className, _instanceIndex, _prefix]`, plus `_InstanceIds` for multi-instance classes) and explicitly synced fields — no class code is transmitted over the network.
+- **Lifecycle & `OOP_DEV` debug mode:** Instances can be torn down cleanly via `DELETE_OBJCLASS` / `DELETE_OBJINSTANCE` / `DELETE_INSTANCE` (automatically invoking `"Deinit"` if defined). Placing an empty file named **`OOP_DEV`** in the mission root folder (or setting `CFM_OOP_devMode = true;` in `missionNamespace` before compiling classes) automatically enables DEV mode on `XEH_preInit` — bypassing class caching and adding local debug inspection variables/registries without extra network traffic.
 - Multi-instance **Monitor** state variables stored on `_monitor` follow `MON_VAR_NAME(var, instId)` → `"CFM_<name>_<instId>"` (accessed via `MON_GVAR` / `MON_SVAR` / `MON_SVARG`).
 - Multi-instance **Turret** state variables follow `TURR_VAR_NAME(var, instId)` → `"CFM_turret_<name>_<instId>"` (accessed via `TURR_GVAR` / `TURR_SVAR` / `TURR_SVARG`).
 - **DisplayHandler** fields use `SET_VARS_PREFIX("_dh")` so they do not collide with `Monitor` fields hosted on the same object.
+- For full documentation on building your own classes with the standalone OOP system, see [OOP_Developer_Guide_EN.md](OOP_Developer_Guide_EN.md).
 
 ---
 
@@ -899,6 +904,7 @@ Built-in monitor presets live in `CFM\functions\monitor\fn_initDefaultScreenReso
 | `CFM_hackDroneTime` | `missionNamespace` | `5` (seconds) | Duration of enemy UAV hacking in `CFM_fnc_hackDrone`. |
 | `CFM_devShowSeatKeys` | `missionNamespace` | `false` | Shows raw internal seat keys (e.g. `[turret_[0]]`, `[cargo_0]`) instead of localized seat display names in menu labels — very helpful when authoring `Seat Keys`. |
 | `CFM_debug` | `missionNamespace` | `false` | Bypasses monitor password checks locally for testing. |
+| `CFM_OOP_devMode` | `missionNamespace` | `false` *(or `true` if `OOP_DEV` file exists in mission root)* | Enables OOP DEV mode: bypasses `parsingNamespace` class caching, populates local instance debug variables/registries, and enables strict `EXCEPTION_NON_NAMESPACE` logging. Auto-enabled on `XEH_preInit` when an empty file named `OOP_DEV` is placed in the mission folder. |
 
 #### Key CBA Events (`CFM\functions\fn_initCBAEvents.sqf`)
 
